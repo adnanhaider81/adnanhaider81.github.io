@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="author" content="Syed Adnan Haider" /><meta name="robots" content="index, follow" />
+<title>Part 10: Multiple Sequence Alignment with MAFFT | Syed Adnan Haider</title>
+<meta name="description" content="Free beginner lesson on multiple sequence alignment. Use MAFFT in Ubuntu/WSL2 to align synthetic FASTA sequences and interpret bases, masked Ns and gaps." /><link rel="canonical" href="https://syedadnanhaider.com/learn/bioinformatics-on-windows/part-10-multiple-sequence-alignment.html" />
+<meta property="og:site_name" content="Syed Adnan Haider" /><meta property="og:type" content="article" />
+<meta property="og:title" content="Part 10: Multiple Sequence Alignment with MAFFT" /><meta property="og:description" content="Free beginner lesson on multiple sequence alignment. Use MAFFT in Ubuntu/WSL2 to align synthetic FASTA sequences and interpret bases, masked Ns and gaps." />
+<meta property="og:url" content="https://syedadnanhaider.com/learn/bioinformatics-on-windows/part-10-multiple-sequence-alignment.html" /><meta property="og:image" content="https://syedadnanhaider.com/assets/syed-adnan-haider-social-card.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="stylesheet" href="/theme.css?v=2" /><link rel="stylesheet" href="/lessons.css?v=1" />
+<script src="/learning-series.js?v=20260924" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "@id": "https://syedadnanhaider.com/learn/bioinformatics-on-windows/part-10-multiple-sequence-alignment.html#webpage", "url": "https://syedadnanhaider.com/learn/bioinformatics-on-windows/part-10-multiple-sequence-alignment.html", "name": "Part 10: Multiple Sequence Alignment with MAFFT", "headline": "Part 10: Multiple Sequence Alignment with MAFFT", "description": "Free beginner lesson on multiple sequence alignment. Use MAFFT in Ubuntu/WSL2 to align synthetic FASTA sequences and interpret bases, masked Ns and gaps.", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://syedadnanhaider.com/#person", "name": "Syed Adnan Haider", "url": "https://syedadnanhaider.com/about.html"}, "isPartOf": {"@id": "https://syedadnanhaider.com/learn/bioinformatics-on-windows/#webpage"}, "datePublished": "2026-11-29", "dateModified": "2026-11-29", "educationalLevel": "Beginner", "learningResourceType": "Tutorial", "associatedMedia": [{"@type": "MediaObject", "name": "Part 10 multiple sequence alignment slides", "encodingFormat": "application/pdf", "contentUrl": "https://syedadnanhaider.com/assets/learning/FASTQ_to_Phylogeny_Part_10_Multiple_Sequence_Alignment.pdf"}, {"@type": "DataDownload", "name": "Part 10 synthetic FASTA files, Python script and instructions", "encodingFormat": "application/zip", "contentUrl": "https://syedadnanhaider.com/assets/learning/Part10_Practice.zip"}]}</script>
+</head><body id="top" class="learning-page course-lesson"><a class="skip" href="#learning-main">Skip to lesson content</a>
+<header class="masthead"><a class="brand" href="/"><span class="brand-symbol">SH<span>•</span></span><span>Syed Adnan Haider<small>Clinical &amp; pathogen genomics</small></span></a><nav class="main-nav" aria-label="Primary navigation"><a href="/research.html">Research</a><a href="/publications.html">Publications</a><a href="/projects.html">Projects</a><a href="/training.html">Training</a><a href="/posts/">Notes</a><a href="/about.html">About</a></nav><a class="nav-contact" href="mailto:adnan.haider@nih.org.pk">Get in touch <span aria-hidden="true">↗</span></a><details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="/research.html">Research</a><a href="/publications.html">Publications</a><a href="/projects.html">Projects</a><a href="/training.html">Training</a><a href="/posts/">Notes</a><a href="/about.html">About</a></nav></details></header>
+<main id="learning-main" class="learning-main"><nav class="learning-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/learn/bioinformatics-on-windows/">Bioinformatics on a Windows PC</a><span aria-hidden="true">/</span><span>Part 10</span></nav>
+<header class="lesson-header">
+  <p class="section-kicker">FASTQ to Phylogeny · Part 10 · Free beginner exercise</p>
+  <h1>From consensus genomes to <em>multiple alignment.</em></h1>
+  <p class="learning-subtitle">Compare corresponding positions across sequences.</p>
+  <p class="learning-lead">Use MAFFT to align four very short examples, then compare five synthetic consensus sequences. Learn how to interpret bases, masked Ns and alignment gaps before building a tree.</p>
+  <div class="hero-actions"><a class="button button-primary" href="#downloads">Get the slides &amp; practice files ↓</a><a class="button button-secondary" href="#setup">Start the exercise →</a></div>
+  <p class="learning-byline">By <a rel="author" href="/about.html">Syed Adnan Haider</a> · Published <time datetime="2026-11-29">29 November 2026</time></p>
+</header>
+<div class="learning-facts lesson-facts" aria-label="Exercise at a glance">
+  <span><strong>Start with FASTA</strong>Use consensus sequences from the same region</span>
+  <span><strong>Align with MAFFT</strong>Try a short example, then five synthetic sequences</span>
+  <span><strong>Inspect your output</strong>Check sequence lengths, N counts and gaps</span>
+</div>
+<p class="lesson-copy-status" role="status" aria-live="polite" aria-atomic="true"></p>
+<div class="lesson-layout">
+  <aside class="lesson-toc" aria-label="On this page">
+    <strong>In this lesson</strong>
+    <a href="#downloads">Slides &amp; practice files</a>
+    <a href="#concept">1. Read an alignment</a>
+    <a href="#setup">2. Set up MAFFT</a>
+    <a href="#toy">3. Align four short sequences</a>
+    <a href="#consensus">4. Align five consensus examples</a>
+    <a href="#position">5. Inspect reference position 877</a>
+    <a href="#challenge">6. Try the challenge</a>
+    <a href="#help">If you get stuck</a>
+  </aside>
+  <article class="lesson-body">
+    <section id="downloads" class="learning-next" aria-labelledby="downloads-title">
+      <p class="section-kicker">Everything for Part 10</p>
+      <h2 id="downloads-title">Get the slides and practice files.</h2>
+      <p>The 12-slide lesson and ZIP below include everything you need for the exercise. The FASTA records are artificial examples. Extract the ZIP before following the commands.</p>
+      <div class="hero-actions"><a class="button button-primary" href="/assets/learning/Part10_Practice.zip" download>Download practice files (ZIP)</a><a class="button button-secondary" href="/assets/learning/FASTQ_to_Phylogeny_Part_10_Multiple_Sequence_Alignment.pdf" download>Download slides (PDF)</a></div>
+      <p><strong>Inside the ZIP:</strong> <code>toy_sequences.fasta</code>, <code>consensus_examples.fasta</code>, <code>inspect_alignment.py</code> and <code>README.txt</code>.</p>
+    </section>
+
+    <section id="concept">
+      <p class="section-kicker">Step 01 · Understand the inputs</p>
+      <h2>Read across a column.</h2>
+      <p>In <a href="/learn/bioinformatics-on-windows/part-9-consensus-and-masking.html">Part 9</a>, you made a masked consensus FASTA from mapped reads. Part 10 starts with several consensus FASTA records. Choose sequences from the same biological region and check their orientation, completeness and masked bases before comparing them.</p>
+      <p>An insertion can shift the unaligned letters that follow it. The aligner adds gaps so the downstream bases can be compared in the same columns. The slides show this idea with an extra <code>G</code> in one short sequence.</p>
+      <dl class="fasta-sources">
+        <div><dt><code>A</code>, <code>C</code>, <code>G</code>, <code>T</code></dt><dd>A nucleotide is reported in that record.</dd></div>
+        <div><dt><code>N</code></dt><dd>The nucleotide is unknown. In these examples, Ns represent intentional masking.</dd></div>
+        <div><dt><code>-</code></dt><dd>A gap was inserted by the aligner. An alignment alone cannot establish whether an insertion or a deletion produced the difference.</dd></div>
+      </dl>
+    </section>
+
+    <section id="setup">
+      <p class="section-kicker">Step 02 · Ubuntu on Windows</p>
+      <h2>Prepare your Part 10 folder.</h2>
+      <p>Open Ubuntu in WSL2. Install MAFFT and make sure Python 3 is available.</p>
+      <div class="lesson-code"><div class="lesson-code-header"><span>Ubuntu terminal · Install and check tools</span><button class="lesson-copy" type="button" data-copy-target="part10-install" aria-label="Copy install and check tools commands" hidden>Copy</button></div><pre><code id="part10-install">sudo apt update
+sudo apt install mafft python3 -y
+mafft --version
+python3 --version</code></pre></div>
+      <p>Create the folder, open it in Windows Explorer and copy the files from the extracted ZIP into it.</p>
+      <div class="lesson-code"><div class="lesson-code-header"><span>Ubuntu terminal · Create the Part 10 folder</span><button class="lesson-copy" type="button" data-copy-target="part10-folder" aria-label="Copy create the part 10 folder commands" hidden>Copy</button></div><pre><code id="part10-folder">mkdir -p ~/bioinformatics_training/part10
+cd ~/bioinformatics_training/part10
+explorer.exe .</code></pre></div>
+    </section>
+
+    <section id="toy">
+      <p class="section-kicker">Step 03 · Start small</p>
+      <h2>Align four short sequences.</h2>
+      <div class="lesson-code"><div class="lesson-code-header"><span>Ubuntu terminal · Align and inspect the four short sequences</span><button class="lesson-copy" type="button" data-copy-target="part10-toy" aria-label="Copy align and inspect the four short sequences commands" hidden>Copy</button></div><pre><code id="part10-toy">mafft --auto toy_sequences.fasta &gt; toy_aligned.fasta
+python3 inspect_alignment.py toy_aligned.fasta</code></pre></div>
+      <p><code>mafft --auto</code> selects an alignment strategy for the input. In the tested run with MAFFT 7.490, all four records aligned to <strong>11 columns</strong>. Slide 3 illustrates how an extra base can shift the letters that follow it. In the tested output, MAFFT placed the gaps near the sequence ends. Check the placement in your own FASTA. <a href="https://mafft.ddbj.nig.ac.jp/alignment/software/manual/manual.html">MAFFT manual</a></p>
+    </section>
+
+    <section id="consensus">
+      <p class="section-kicker">Step 04 · Move to the five examples</p>
+      <h2>Align the synthetic consensus sequences.</h2>
+      <p>The five records share the artificial reference used in Parts 7–9. The masked record is a constructed Part 10 example with <strong>350 Ns at reference positions 1051–1400</strong>. In the tested Part 9 run, the depth cutoff also masked positions outside the central gap, producing 801 Ns.</p>
+      <div class="lesson-table-wrap" role="region" aria-label="Synthetic consensus inputs" tabindex="0">
+        <table class="lesson-table format-table">
+          <caption>What was built into the five input sequences</caption>
+          <thead><tr><th scope="col">FASTA record</th><th scope="col">Design feature</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>sample01_masked</code></th><td>G→A at reference position 877 and a 350-base masked block.</td></tr>
+            <tr><th scope="row"><code>sample02_reference_like</code></th><td>Unchanged 2,400-base reference.</td></tr>
+            <tr><th scope="row"><code>sample03_snp470</code></th><td>One substitution at reference position 470.</td></tr>
+            <tr><th scope="row"><code>sample04_insertion</code></th><td>G→A at 877 and a three-base insertion.</td></tr>
+            <tr><th scope="row"><code>sample05_deletion</code></th><td>One three-base deletion.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-scroll-hint">On a small screen, scroll the table sideways.</p>
+      <div class="lesson-code"><div class="lesson-code-header"><span>Ubuntu terminal · Align and inspect the five consensus examples</span><button class="lesson-copy" type="button" data-copy-target="part10-consensus" aria-label="Copy align and inspect the five consensus examples commands" hidden>Copy</button></div><pre><code id="part10-consensus">mafft --auto consensus_examples.fasta &gt; consensus_aligned.fasta
+grep -c &#x27;^&gt;&#x27; consensus_aligned.fasta
+python3 inspect_alignment.py consensus_aligned.fasta</code></pre></div>
+      <p>The header count should be <strong>5</strong>. In the tested alignment, each row had <strong>2,403 columns</strong> and <code>sample01_masked</code> retained 350 Ns. The inspection script counts Ns and dashes separately.</p>
+    </section>
+
+    <section id="position">
+      <p class="section-kicker">Step 05 · Reference position and alignment column</p>
+      <h2>Find the base at reference position 877.</h2>
+      <p>Alignment columns include gaps, so column 877 may differ from reference position 877. Use the aligned <code>sample02_reference_like</code> row to find the correct column. Count its non-gap characters from one, then compare the other rows at that column.</p>
+      <div class="lesson-code"><div class="lesson-code-header"><span>Ubuntu terminal · Inspect reference position 877</span><button class="lesson-copy" type="button" data-copy-target="part10-position" aria-label="Copy inspect reference position 877 commands" hidden>Copy</button></div><pre><code id="part10-position">python3 inspect_alignment.py consensus_aligned.fasta --reference sample02_reference_like --position 877</code></pre></div>
+      <p>In the tested alignment, reference position 877 appears at <strong>alignment column 880</strong>. The masked record and insertion record have <strong>A</strong> there. The three other records have <strong>G</strong>. This difference was designed into the dataset.</p>
+    </section>
+
+    <section id="challenge">
+      <p class="section-kicker">Ten-minute challenge</p>
+      <h2>Explain what the alignment shows.</h2>
+      <ol><li>Align the four short sequences and explain why gaps appear.</li><li>Align the five synthetic consensus sequences and compare each row’s length.</li><li>Find the record with 350 Ns and explain how an N differs from a dash.</li><li>Use the reference-like row to identify the column corresponding to position 877.</li></ol>
+      <p>Before using an alignment for phylogeny, review unusually long gaps, uncertain blocks and sequence ends. A tree can describe how sequences group under an evolutionary model. Establishing transmission requires additional epidemiological evidence.</p>
+    </section>
+
+    <section id="help">
+      <h2>If you get stuck</h2>
+      <details class="lesson-faq"><summary>MAFFT or Python is not found.</summary><p>Run the installation and version checks inside Ubuntu, rather than PowerShell or Command Prompt.</p></details>
+      <details class="lesson-faq"><summary>A FASTA file cannot be opened.</summary><p>Use <code>pwd</code> and <code>ls -lh</code> to confirm you are in the Part 10 folder with the files extracted from the ZIP.</p></details>
+      <details class="lesson-faq"><summary>MAFFT prints progress to the terminal.</summary><p>Progress is normally written to standard error. The <code>&gt;</code> operator sends standard output, the aligned FASTA, to the output file.</p></details>
+    </section>
+
+    <section class="learning-next" aria-labelledby="next-lesson">
+      <p class="section-kicker">Coming next · Part 11</p>
+      <h2 id="next-lesson">Build and interpret a simple phylogenetic tree.</h2>
+      <p>Use aligned sequences to explore evolutionary relationships.</p>
+      <div class="hero-actions"><a class="button button-primary" href="/learn/bioinformatics-on-windows/">Back to the series →</a><a class="learning-text-link" href="/learn/bioinformatics-on-windows/part-9-consensus-and-masking.html">Revisit Part 9: Consensus and masking</a></div>
+    </section>
+  </article>
+</div>
+</main>
+<footer class="page-footer wrap"><span>Syed Adnan Haider · Islamabad, Pakistan</span><a href="#top">Back to top ↑</a></footer></body></html>
