@@ -173,7 +173,7 @@
   </url>
   <url>
     <loc>https://syedadnanhaider.com/training.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <image:image>
       <image:loc>https://syedadnanhaider.com/assets/training-nih-ngs-2026.jpg</image:loc>
     </image:image>
@@ -297,4 +297,5 @@
 <url><loc>https://syedadnanhaider.com/learn/bioinformatics-on-windows/part-9-consensus-and-masking.html</loc><lastmod>2026-11-29</lastmod></url>
 <url><loc>https://syedadnanhaider.com/learn/bioinformatics-on-windows/part-10-multiple-sequence-alignment.html</loc><lastmod>2026-11-30</lastmod></url>
 <url><loc>https://syedadnanhaider.com/posts/the-wet-lab-and-the-dry-lab.html</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://syedadnanhaider.com/training/genome-sequence-analysis-asia-2027.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://syedadnanhaider.com/assets/gsa-asia-2027-syed-adnan-haider-announcement.png</image:loc></image:image></url>
 </urlset>
